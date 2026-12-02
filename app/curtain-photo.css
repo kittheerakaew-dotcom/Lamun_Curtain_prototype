@@ -1,0 +1,142 @@
+.curtain-side {
+  position: absolute;
+  top: 6px;
+  bottom: -2px;
+  width: 52.5%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.photo-left {
+  left: -1.5%;
+}
+
+.photo-right {
+  right: -1.5%;
+  transform: scaleX(-1);
+}
+
+.photo-state {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  transition: opacity 0.9s ease, transform 1.3s cubic-bezier(0.22, 0.68, 0.2, 1);
+  filter:
+    drop-shadow(10px 4px 16px rgba(10, 14, 18, 0.42))
+    drop-shadow(3px 2px 6px rgba(10, 14, 18, 0.24));
+}
+
+.photo-gathered {
+  width: 44%;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.photo-draped {
+  width: 100%;
+  opacity: 0;
+  transform: translateX(-85%);
+}
+
+.curtain-side.is-closed .photo-gathered {
+  opacity: 0;
+  transform: translateX(-12%);
+}
+
+.curtain-side.is-closed .photo-draped {
+  opacity: var(--fabric-opacity);
+  transform: translateX(0);
+}
+
+.photo-fabric {
+  position: absolute;
+  inset: 0;
+  background-image: var(--photo-image);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform-origin: top center;
+  filter: brightness(var(--fabric-brightness));
+  isolation: isolate;
+  will-change: transform;
+}
+
+.photo-gathered .photo-fabric {
+  left: -5%;
+  --photo-image: url('/curtain-gathered.png');
+  animation: photo-sway-gentle 8s ease-in-out infinite alternate;
+}
+
+.photo-draped .photo-fabric {
+  --photo-image: url('/curtain-draped.png');
+  animation: photo-sway 7.5s ease-in-out infinite alternate;
+}
+
+.photo-right .photo-gathered .photo-fabric {
+  animation-delay: -4s;
+}
+
+.photo-right .photo-draped .photo-fabric {
+  animation-delay: -3.75s;
+}
+
+.photo-fabric::before,
+.photo-fabric::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mask-image: var(--photo-image);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.photo-fabric::before {
+  background: linear-gradient(125deg, rgba(255, 215, 156, 0.5), transparent 60%);
+  mix-blend-mode: screen;
+  opacity: var(--curtain-warmth);
+}
+
+.photo-fabric::after {
+  background-color: var(--fabric-color);
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+
+@keyframes photo-sway {
+  0% {
+    transform: skewX(-0.8deg) scaleY(1);
+  }
+  35% {
+    transform: skewX(0.35deg) scaleY(1.003);
+  }
+  65% {
+    transform: skewX(-0.25deg) scaleY(1.001);
+  }
+  100% {
+    transform: skewX(0.8deg) scaleY(1.004);
+  }
+}
+
+@keyframes photo-sway-gentle {
+  0% {
+    transform: skewX(-0.5deg) scaleY(1);
+  }
+  50% {
+    transform: skewX(0.25deg) scaleY(1.002);
+  }
+  100% {
+    transform: skewX(0.8deg) scaleY(1.003);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-state {
+    transition: none;
+  }
+
+  .photo-fabric {
+    animation: none;
+  }
+}
